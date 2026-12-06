@@ -6,6 +6,8 @@ If your Matter **Wi-Fi** devices work in Home Assistant but your Matter **Thread
 
 ---
 
+**Note: Diagnosed and written up with help from Claude (Anthropic's AI). Every fix here was tested on my own network (December 2026). Menu paths, other hardware and the untested alternatives may differ on your setup, so check before you change things, and please open an issue if something's wrong.**
+
 ## The short version
 
 Thread devices don't live on your normal network. They sit on a small, separate IPv6 mesh behind a **Thread border router** (an Apple TV 4K, HomePod mini, Google Nest Hub, and so on). To reach them, Home Assistant's Matter server has to:
@@ -69,5 +71,3 @@ Files:
 - Home Assistant community thread on the same Synology kernel issue: [Matter over Thread with Apple TV TBR on Synology NAS (kernel 4.4)](https://community.home-assistant.io/t/matter-over-thread-with-apple-tv-tbr-on-synology-nas-kernel-4-4-fix-for-missing-accept-ra-rt-info-max-plen/1011565)
 - An alternative route listener: [astubbs/ipv6-route-listener](https://github.com/astubbs/ipv6-route-listener)
 - [Home Assistant Matter integration docs](https://www.home-assistant.io/integrations/matter/)
-
-Written with help from Claude (Anthropic). Tested December 2026. Your firmware menus may differ, so treat menu paths as guides, not gospel.
