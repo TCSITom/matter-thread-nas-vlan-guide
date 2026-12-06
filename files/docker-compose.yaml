@@ -1,0 +1,35 @@
+# Matter server + thread-route sidecar, e.g. a Synology Container Manager project.
+# Adjust: image tag, data path, network name, IPv4 address, SKIP_PREFIX.
+services:
+  matter-server:
+    container_name: matter-server
+    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    restart: unless-stopped
+    security_opt:
+      - apparmor=unconfined
+    volumes:
+      - /volume1/docker/matter-server/data:/data:rw
+      - /run/dbus:/run/dbus:ro
+    networks:
+      iot_vlan:
+        ipv4_address: 192.168.50.3          # example: a free address on your IoT VLAN
+
+  thread-route:
+    container_name: matter-thread-route
+    image: alpine:3.20
+    restart: unless-stopped
+    network_mode: "service:matter-server"   # shares the Matter server's eth0 and routing table
+    depends_on:
+      - matter-server
+    cap_add:
+      - NET_ADMIN                           # only the sidecar gets this
+    environment:
+      - SKIP_PREFIX=fd00:50::/64            # example: your IoT VLAN's own ULA /64
+    volumes:
+      - /volume1/docker/matter-server/thread-route.sh:/thread-route.sh:ro
+    command: ["/bin/sh", "/thread-route.sh"]
+
+networks:
+  iot_vlan:
+    name: macvlan_iot                       # your existing macvlan network (see docs/03)
+    external: true
